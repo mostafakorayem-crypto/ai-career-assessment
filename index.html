@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هل يهدد الذكاء الاصطناعي مسارك المهني؟</title>
+<meta name="description" content="اختبار ذاتي من 12 سؤالًا للموظفين والمهنيين يحدد موقعهم من تأثير الذكاء الاصطناعي على عملهم بمعايير صارمة. يجيب الشخص سؤالًا تلو الآخر ثم يرى موقعه على مصفوفة من أربع مناطق، ويحفظ صورة ملخص لنتيجته. يشبه اختبارات التقييم الذاتي المهني.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#4a5a68,#a3b2bf);--ln:light-dark(#e2e6ea,#28323c);--card:light-dark(#f4f6f8,#18212a);--y:#ffd84a;--yi:#101418;--red:light-dark(#c63b3b,#ef6b6b);--amb:light-dark(#b86e0c,#f0a54a);--gold:light-dark(#8a7400,#e0c84a);--grn:light-dark(#257a4b,#5cc78b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+h1,h2,h3{line-height:1.25;margin:0}
+button,a.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{padding-bottom:18px;border-bottom:1px solid var(--ln);margin-bottom:22px}
+.kicker{color:var(--sl);font-size:15px;margin:0 0 6px}
+header h1{font-size:clamp(28px,5.2vw,42px);font-weight:700}
+header p.lead{margin:10px 0 0;color:var(--sl);max-width:62ch}
+</style>
+<header>
+<p class="kicker">اختبار ذاتي · 12 سؤالًا · 4 دقائق</p>
+<h1>أين أنت من تأثير الذكاء الاصطناعي على مسارك المهني؟</h1>
+<p class="lead">الخطر الحقيقي ليس دائمًا أن تفقد وظيفتك، بل أن تبقى فيها ويتوقف نموك وسعرك. المعايير هنا صارمة عن قصد، فأجب عن واقعك اليوم بما تستطيع إثباته، لا بما تنويه.</p>
+</header>
+
+<style>
+#quiz{min-height:420px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--sl);margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--card);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.axis{display:inline-block;font-size:14px;font-weight:500;padding:2px 10px;border-radius:20px;background:var(--card);color:var(--sl);margin-bottom:10px}
+.qt{font-size:clamp(21px,3.6vw,27px);font-weight:700;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:56px;padding:12px 16px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font-size:17px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--sl)}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--card);font-weight:500}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ln);display:grid;place-items:center;font-size:14px;color:var(--sl)}
+.opt[aria-pressed=true] b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.ghost{background:none;border:0;color:var(--sl);padding:10px 4px;min-height:44px;font-size:16px}
+.ghost:disabled{opacity:.35;cursor:default}
+.privacy{font-size:14px;color:var(--sl);margin:0}
+</style>
+<section id="quiz" aria-live="polite"></section>
+
+<style>
+#res{display:none}
+#res.on{display:block}
+.zone{background:var(--y);color:var(--yi);border-radius:16px;padding:22px 22px 20px;margin-bottom:22px}
+.zone small{font-size:15px;font-weight:500;opacity:.8}
+.zone h2{font-size:clamp(30px,6vw,44px);font-weight:700;margin:4px 0 8px}
+.zone p{margin:0;font-size:17px;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:26px}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.mx{position:relative;direction:ltr;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.mx div{display:grid;place-items:center;text-align:center;padding:8px;font-size:14px;font-weight:500;direction:rtl;color:var(--sl);border:0.5px solid var(--ln)}
+.mx div.me{color:var(--ink);font-weight:700;background:var(--card)}
+.dot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--y);border:3px solid var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--y) 40%,transparent)}
+.ax{display:flex;justify-content:space-between;direction:ltr;font-size:13px;color:var(--sl);margin-top:6px}
+.ax span{direction:rtl}
+.mxcap{font-size:13px;color:var(--sl);margin:4px 0 0}
+.meters h3{font-size:18px;margin-bottom:12px}
+.m{margin-bottom:16px}
+.m .r{display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px}
+.m .r strong{font-size:17px}
+.m .t{height:12px;background:var(--card);border-radius:8px;overflow:hidden}
+.m .t i{display:block;height:100%;border-radius:8px;background:var(--ink)}
+.m p{font-size:14px;color:var(--sl);margin:5px 0 0}
+.steps h3,.cta h3{font-size:22px;margin-bottom:12px}
+.steps ol{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--card);border-radius:12px}
+.steps li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
+.cta{border:1.5px solid var(--ink);border-radius:16px;padding:22px}
+.cta p{margin:0 0 16px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;font-size:17px}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.note{font-size:13px;color:var(--sl);margin:10px 0 0}
+.disc{font-size:13px;color:var(--sl);margin:26px 0 0;padding-top:14px;border-top:1px solid var(--ln)}
+.keep{background:var(--card);border-radius:16px;padding:20px;margin-bottom:26px}
+.keep h3{font-size:22px;margin-bottom:6px}
+.keep p{margin:0 0 14px;color:var(--sl);font-size:15px}
+.keep img{display:block;width:100%;max-width:420px;margin:0 auto 14px;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.12);-webkit-touch-callout:default}
+.keep .row{justify-content:center}
+</style>
+<section id="res"></section>
+
+<style>
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--ln);font-size:14px;color:var(--sl)}
+footer strong{color:var(--ink)}
+</style>
+<footer>
+<strong>مصطفى كُريّم</strong> · مستشار في الاستراتيجية والتطوير التنظيمي وإدارة التغيير، وكوتش مهني
+</footer>
+</main>
+
+<script>
+{
+const D={"axisE": "تعرّض عملك", "axisR": "جاهزيتك", "axisEHelp": "إلى أي حد يمكن للذكاء الاصطناعي أداء جزء من مهامك أو خفض قيمتها.", "axisRHelp": "إلى أي حد تتحرك فعلًا، بما يمكن إثباته، لا بما تنويه.", "q": [{"x": "e", "t": "كم من وقت عملك يذهب إلى مهام على الحاسوب: كتابة، أو تحليل، أو تقارير، أو مراسلات، أو عروض، أو برمجة؟", "o": ["أقل من 20%", "من 20% إلى 40%", "من 40% إلى 70%", "أكثر من 70%"]}, {"x": "e", "t": "لو أعطيت أداة ذكاء اصطناعي حديثة نفس التعليمات التي تصلك، كم من مخرجاتك تستطيع أن تنتج منه مسودة مقبولة؟", "o": ["تقريبًا لا شيء", "أقل من الربع", "من الربع إلى النصف", "أكثر من النصف"]}, {"x": "e", "t": "على ماذا يعتمد عملك أساسًا؟", "o": ["خبرة نادرة يصعب العثور عليها", "خبرة متخصصة مع معرفة عامة", "معرفة متاحة في مستندات وإجراءات", "معلومات متاحة للجميع تقريبًا"]}, {"x": "e", "t": "هل يحتاج عملك حضورًا جسديًا، أو مهارة يدوية، أو تواصلًا إنسانيًا حساسًا وجهًا لوجه؟", "o": ["نعم، هذا جوهر عملي", "جزء كبير من عملي", "جزء محدود", "لا تقريبًا"]}, {"x": "e", "t": "لو ظهر كثيرون يقدمون ما تقدمه بنصف السعر باستخدام الذكاء الاصطناعي، ماذا سيحدث؟", "o": ["لن أتأثر، فالناس يدفعون لاسمي وثقتهم بي", "تأثير محدود", "سأضطر لخفض سعري أو إثبات قيمتي من جديد", "قد يُستغنى عن جزء كبير من دوري"]}, {"x": "e", "t": "كيف تبدو أغلب القرارات التي تتخذها في عملك؟", "o": ["حكم في مواقف غامضة، وأتحمل نتائجه وحدي", "تقدير شخصي في أغلب الأحيان", "تطبيق قواعد مع بعض التقدير", "تطبيق قواعد وإجراءات واضحة"]}, {"x": "r", "t": "كيف استخدمت أدوات الذكاء الاصطناعي في عملك خلال الشهر الماضي؟", "o": ["لم أستخدمها", "أسئلة عامة من حين لآخر", "أسبوعيًا في مهام عمل", "يوميًا، ووفّرت لي وقتًا أستطيع قياسه"]}, {"x": "r", "t": "هل غيّرت طريقة إنجاز مهمة متكررة في عملك بشكل دائم بسبب الذكاء الاصطناعي خلال آخر 3 أشهر؟", "o": ["لا", "جربت ولم أستمر", "مهمة واحدة", "أكثر من مهمة، ووثقت الفرق"]}, {"x": "r", "t": "ما آخر مهارة جديدة تعلمتها؟", "o": ["لا شيء يُذكر منذ سنتين", "دورة لم أطبق منها شيئًا", "تعلمت وطبقت خلال السنة الأخيرة", "أتعلم بانتظام وأطبق، ولدي ما يثبت ذلك"]}, {"x": "r", "t": "لو بحث عنك مدير توظيف أو عميل على الإنترنت اليوم، ماذا سيجد؟", "o": ["لا شيء تقريبًا", "حسابًا قليل التحديث", "ملفًا مهنيًا واضحًا", "أعمالًا أو محتوى يثبت خبرتي، ويعرفني به آخرون"]}, {"x": "r", "t": "ما وضع خطتك لمسارك في الثلاث سنوات القادمة؟", "o": ["لا توجد خطة", "فكرة عامة في ذهني", "أهداف مكتوبة", "خطة مكتوبة بخطوات ومواعيد، وأنفذ منها الآن"]}, {"x": "r", "t": "لو انتهى دورك الحالي اليوم، أين ستكون؟", "o": ["سأبدأ من الصفر تقريبًا", "أحتاج سنة أو أكثر", "لدي بديل خلال أشهر", "لدي فرص أو مصادر دخل بديلة جاهزة الآن"]}], "z": {"danger": {"n": "منطقة الخطر", "d": "جزء كبير من عملك يمكن للذكاء الاصطناعي أداؤه أو تسريعه، وتحركك حتى الآن لا يكفي. هذا لا يعني أنك ستخرج من السوق غدًا، لكنه يعني أن قيمتك الحالية تتآكل كل شهر تنتظر فيه.", "s": ["اكتب قائمة بمهامك الأسبوعية، وضع علامة على المتكرر منها.", "اختر أداة ذكاء اصطناعي واحدة، واستخدمها يوميًا في مهمة واحدة لمدة أسبوعين.", "حدد مهارة إنسانية واحدة في مجالك (الحكم، العلاقات، القيادة) وابدأ بناءها عن قصد."]}, "transform": {"n": "منطقة التحوّل", "d": "عملك يتغير بسرعة، لكنك تتحرك معه بما يكفي لتسبقه. فرصتك الآن أن تكون من يعيد تصميم دوره، لا من ينتظر أن يُعاد تعريفه له.", "s": ["وثّق كيف غيّرت الأدوات طريقة عملك، وحوّل ذلك إلى قصص إنجاز في سيرتك.", "انتقل من استخدام الأدوات إلى إعادة تصميم سير العمل نفسه.", "ابنِ حضورًا مهنيًا حول هذا التحول، فالقليلون يفعلونه بوعي."]}, "comfort": {"n": "منطقة الراحة الخادعة", "d": "عملك على الأرجح لن يختفي قريبًا، وهذا بالضبط ما يجعل الخطر هادئًا: قد تبقى في مكانك سنوات بينما يتوقف نموك وسعرك، ويتقدم من حولك ممن يعملون بأدوات أسرع.", "s": ["حدد بوضوح أين تريد أن تكون بعد ثلاث سنوات، ولماذا.", "اختر مهارة واحدة ترفع قيمتك في السوق وابدأ تعلمها هذا الشهر.", "جرّب أداة ذكاء اصطناعي ترفع إنتاجيتك في جزء من عملك."]}, "lead": {"n": "منطقة الريادة", "d": "قليلون يصلون إلى هنا: عملك يعتمد على ما يصعب أتمتته، ولديك ما يثبت أنك تتحرك. التحدي ألا تتوقف عند الشعور بالأمان، وأن تحوّل هذا الموقع إلى نمو أسرع وقيمة أعلى.", "s": ["اربط اسمك بتخصص واضح يعرفك الناس به.", "شارك ما تعرفه: توجيه زملاء، أو محتوى، أو تدريب.", "خطط لخطوتك التالية: دور أكبر، أو عمل مستقل، أو تخصص أعمق."]}}, "ctaH": "تريد تفاصيل أكثر عن نتيجتك؟", "ctaP": "الملخص يعطيك الصورة العامة. لتفاصيل أكثر عن معنى نتيجتك وما يناسب وضعك أنت تحديدًا، تواصل معي على واتساب، وستصلك رسالة جاهزة فيها نتيجتك.", "ctaBtn": "لمزيد من التفاصيل", "shareT": "أجريت اختبار تأثير الذكاء الاصطناعي على مساري المهني، ونتيجتي:", "waMsg": "مرحبًا أ. مصطفى، أجريت اختبار تأثير الذكاء الاصطناعي على المسار المهني، ونتيجتي:", "waAsk": "أريد تفاصيل أكثر.", "cardT": "نتيجتي في اختبار تأثير الذكاء الاصطناعي على مساري المهني", "cardCta": "لمزيد من التفاصيل عن نتيجتك:", "cardFile": "نتيجتي - اختبار الذكاء الاصطناعي.png", "disc": "هذا الاختبار أداة توعوية لقراءة موقعك بشكل تقريبي، وليس تقييمًا علميًا معتمدًا. معاييره صارمة عن قصد، والنتيجة نقطة بداية للتفكير والحوار، لا حكمًا نهائيًا.", "wa": "201006771490", "waShow": "+20 100 677 1490", "tE": 9, "tR": 13, "standalone": true};
+const N=D.q.length, MAX=18;
+const Z={danger:{c:'var(--red)'},transform:{c:'var(--amb)'},comfort:{c:'var(--gold)'},lead:{c:'var(--grn)'}};
+let S={i:0,a:Array(N).fill(null)};
+const $=id=>document.getElementById(id);
+const quiz=$('quiz'),res=$('res');
+const L=['أ','ب','ج','د'];
+
+function score(){let e=0,r=0;D.q.forEach((q,k)=>{const v=S.a[k];if(v==null)return;q.x==='e'?e+=v:r+=v});return{e,r}}
+const sc=(v,t)=>v<t?v/t*50:50+(v-t)/(MAX-t)*50;
+function zoneOf(e,r){const hE=e>=D.tE,hR=r>=D.tR;return hE?(hR?'transform':'danger'):(hR?'lead':'comfort')}
+
+function render(){
+  if(S.i>=N){quiz.style.display='none';showRes();return}
+  quiz.style.display='';res.classList.remove('on');res.innerHTML='';
+  const q=D.q[S.i],sel=S.a[S.i];
+  quiz.innerHTML=`<div class="prog"><span>سؤال ${S.i+1} من ${N}</span><div class="bar"><i style="width:${(S.i/N)*100}%"></i></div></div>
+  <span class="axis">${q.x==='e'?D.axisE:D.axisR}</span>
+  <h2 class="qt">${q.t}</h2>
+  <div class="opts" role="group" aria-label="${q.t}">${q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${sel===k}"><b>${L[k]}</b><span>${o}</span></button>`).join('')}</div>
+  <div class="nav"><button type="button" class="ghost" id="back" ${S.i===0?'disabled':''}>→ السابق</button><p class="privacy">إجاباتك لا تُحفظ ولا تُرسل لأي جهة.</p></div>`;
+}
+
+function showRes(){
+  const {e,r}=score(),z=zoneOf(e,r),R=D.z[z];
+  const cells=[['danger',D.z.danger.n],['transform',D.z.transform.n],['comfort',D.z.comfort.n],['lead',D.z.lead.n]];
+  const cl=v=>Math.min(94,Math.max(6,v));
+  const px=cl(sc(r,D.tR)),py=cl(100-sc(e,D.tE));
+  const lvlE=v=>v>=12?'مرتفع جدًا':v>=D.tE?'مرتفع':v>=4?'متوسط':'منخفض';
+  const lvlR=v=>v>=D.tR?'عالية':v>=9?'متوسطة':v>=5?'دون المتوسط':'منخفضة';
+  const link=`<a class="btn" href="${waUrl(e,r,z)}" target="_blank" rel="noopener">${D.ctaBtn}</a>`;
+  res.innerHTML=`<div class="zone" style="border-inline-start:10px solid ${Z[z].c}"><small>نتيجتك</small><h2>${R.n}</h2><p>${R.d}</p></div>
+  <div class="grid2">
+    <div><div class="mx" role="img" aria-label="موقعك على المصفوفة: ${R.n}">${cells.map(([k,n])=>`<div class="${k===z?'me':''}">${n}</div>`).join('')}<span class="dot" style="left:${px}%;top:${py}%"></span></div>
+    <div class="ax"><span>${D.axisR}: منخفضة</span><span>${D.axisR}: عالية</span></div>
+    <p class="mxcap">الصف العلوي: ${D.axisE} مرتفع · الصف السفلي: ${D.axisE} منخفض</p></div>
+    <div class="meters"><h3>تفاصيل نتيجتك</h3>
+      <div class="m"><div class="r"><span>${D.axisE}</span><strong>${e} / ${MAX}</strong></div><div class="t"><i style="width:${e/MAX*100}%"></i></div><p>${lvlE(e)}. ${D.axisEHelp}</p></div>
+      <div class="m"><div class="r"><span>${D.axisR}</span><strong>${r} / ${MAX}</strong></div><div class="t"><i style="width:${r/MAX*100}%"></i></div><p>${lvlR(r)}. ${D.axisRHelp}</p></div>
+    </div>
+  </div>
+  <div class="keep"><h3>احتفظ بنتيجتك</h3><p id="keephint">على الموبايل: اضغط مطولًا على الصورة واختر «حفظ الصورة». على الكمبيوتر: كليك يمين ثم «حفظ الصورة باسم».</p>
+    <img id="cardimg" alt="صورة ملخص نتيجتك: ${R.n}"><div class="row"><button type="button" class="btn" id="dl" hidden>نزّل الصورة</button></div><p class="note" id="dlmsg" role="status" style="text-align:center"></p></div>
+  <div class="steps"><h3>ثلاث خطوات تبدأ بها هذا الشهر</h3><ol>${R.s.map((s,k)=>`<li><b>${k+1}</b><span>${s}</span></li>`).join('')}</ol></div>
+  <div class="cta"><h3>${D.ctaH}</h3><p>${D.ctaP}</p><div class="row">${link}<button type="button" class="btn alt" id="copy">انسخ نتيجتي</button><button type="button" class="ghost" id="again">أعد الاختبار</button></div>
+  <p class="note">واتساب: <span dir="ltr">${D.waShow}</span></p><p class="note" id="cmsg" role="status"></p></div>
+  <p class="disc">${D.disc}</p>`;
+  res.classList.add('on');
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+  makeCard(e,r,z);
+}
+
+function waUrl(e,r,z){return `https://wa.me/${D.wa}?text=${encodeURIComponent(`${D.waMsg} «${D.z[z].n}» (${D.axisE}: ${e}/18، ${D.axisR}: ${r}/18). ${D.waAsk}`)}`}
+const ZC={danger:['#c63b3b','#fde3e1'],transform:['#b86e0c','#fdebd3'],comfort:['#8a7400','#fff4c2'],lead:['#257a4b','#dcf1e4']};
+const FF='"IBM Plex Sans Arabic",Tahoma,sans-serif';
+let cardBlob=null;
+function wrap(c,t,w){const ws=t.split(' '),out=[];let l='';for(const x of ws){const s=l?l+' '+x:x;if(c.measureText(s).width>w&&l){out.push(l);l=x}else l=s}if(l)out.push(l);return out}
+function drawCard(c,e,r,z){
+  const W=1080,P=80,R=D.z[z],[zc,zt]=ZC[z];let y;
+  c.fillStyle='#fff';c.fillRect(0,0,W,c.canvas.height);
+  c.fillStyle=zc;c.fillRect(0,0,W,16);
+  c.direction='rtl';c.textAlign='right';c.textBaseline='alphabetic';
+  c.fillStyle='#4a5a68';c.font=`500 32px ${FF}`;y=104;
+  for(const l of wrap(c,D.cardT,W-2*P)){c.fillText(l,W-P,y);y+=46}
+  y+=56;c.fillStyle=zc;c.font=`700 84px ${FF}`;c.fillText(R.n,W-P,y);
+  y+=58;c.fillStyle='#25303a';c.font=`400 32px ${FF}`;
+  for(const l of wrap(c,R.d,W-2*P)){c.fillText(l,W-P,y);y+=52}
+  y+=24;
+  // matrix (left) + scores (right)
+  const S=380,mx=P,my=y,h=S/2,cells=[['danger',0,0],['transform',1,0],['comfort',0,1],['lead',1,1]];
+  c.textAlign='center';c.font=`500 22px ${FF}`;
+  for(const [k,cx,cy] of cells){c.fillStyle=k===z?ZC[k][1]:'#f4f6f8';c.fillRect(mx+cx*h+3,my+cy*h+3,h-6,h-6);
+    c.fillStyle=k===z?ZC[k][0]:'#8796a3';for(const [i,l] of wrap(c,D.z[k].n,h-30).entries())c.fillText(l,mx+cx*h+h/2,my+cy*h+h-26-(wrap(c,D.z[k].n,h-30).length-1-i)*28)}
+  const dx=mx+Math.min(.94,Math.max(.06,sc(r,D.tR)/100))*S,dy=my+Math.min(.94,Math.max(.06,1-sc(e,D.tE)/100))*S;
+  c.beginPath();c.arc(dx,dy,15,0,7);c.fillStyle='#ffd84a';c.fill();c.lineWidth=5;c.strokeStyle='#101418';c.stroke();
+  c.font=`500 20px ${FF}`;c.fillStyle='#4a5a68';c.fillText(D.axisR,mx+S/2,my+S+34);c.font=`400 18px ${FF}`;c.textAlign='left';c.fillText('منخفضة',mx,my+S+34);c.textAlign='right';c.fillText('مرتفعة',mx+S,my+S+34);
+  c.textAlign='right';const sx=W-P,sw=W-P-(mx+S+60);let sy=my+40;
+  for(const [lab,v] of [[D.axisE,e],[D.axisR,r]]){c.fillStyle='#101418';c.font=`500 28px ${FF}`;c.fillText(lab,sx,sy);
+    c.textAlign='left';c.font=`700 34px ${FF}`;c.direction='ltr';c.fillText(`${v} / 18`,sx-sw,sy);c.direction='rtl';c.textAlign='right';
+    sy+=24;c.fillStyle='#eef1f4';c.fillRect(sx-sw,sy,sw,16);c.fillStyle=zc;c.fillRect(sx-v/18*sw,sy,v/18*sw,16);sy+=110}
+  y=my+S+110;
+  c.fillStyle='#101418';c.font=`700 36px ${FF}`;c.fillText('خطواتك الأولى',W-P,y);y+=24;
+  c.font=`400 29px ${FF}`;
+  R.s.forEach((s,i)=>{y+=i?66:50;const ls=wrap(c,s,W-2*P-64);
+    c.beginPath();c.arc(W-P-20,y-10,20,0,7);c.fillStyle='#101418';c.fill();c.fillStyle='#fff';c.textAlign='center';c.font=`700 22px ${FF}`;c.fillText(String(i+1),W-P-20,y-2);
+    c.textAlign='right';c.font=`400 29px ${FF}`;c.fillStyle='#25303a';ls.forEach((l,j)=>c.fillText(l,W-P-60,y+j*44));y+=(ls.length-1)*44});
+  y+=60;c.fillStyle='#e2e6ea';c.fillRect(P,y,W-2*P,2);y+=60;
+  c.fillStyle='#101418';c.font=`700 32px ${FF}`;for(const l of wrap(c,D.cardCta,W-2*P)){c.fillText(l,W-P,y);y+=46}
+  c.fillStyle='#257a4b';c.font=`700 32px ${FF}`;c.fillText('واتساب',W-P,y+4);const ww=c.measureText('واتساب ').width;c.direction='ltr';c.textAlign='right';c.fillText(D.waShow,W-P-ww-6,y+4);c.direction='rtl';
+  y+=56;c.fillStyle='#4a5a68';c.font=`500 26px ${FF}`;c.fillText('مصطفى كُريّم',W-P,y);
+  return y+60;
+}
+async function makeCard(e,r,z){
+  try{await Promise.race([Promise.all(['400','500','700'].map(w=>document.fonts.load(`${w} 32px "IBM Plex Sans Arabic"`))),new Promise(s=>setTimeout(s,2500))])}catch(x){}
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=2400;
+  const H=drawCard(cv.getContext('2d'),e,r,z);
+  cv.height=Math.max(1350,H);drawCard(cv.getContext('2d'),e,r,z);
+  const img=$('cardimg');if(img)img.src=cv.toDataURL('image/png');
+  cv.toBlob(b=>{cardBlob=b},'image/png');
+  if(D.standalone){$('dl')?.removeAttribute('hidden');const k=$('keephint');if(k)k.textContent='اضغط «نزّل الصورة» لتحفظ ملخص نتيجتك على جهازك.';return}
+  try{const d=await window.claude?.use?.('downloads');if(d){window.__dl=d;$('dl')?.removeAttribute('hidden')}}catch(x){}
+}
+
+document.addEventListener('click',ev=>{
+  const o=ev.target.closest('.opt');
+  if(o){const k=+o.dataset.k;S.a[S.i]=k;quiz.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+    setTimeout(()=>{S.i++;render();if(S.i<N)quiz.querySelector('.opt')?.focus({preventScroll:true})},220);return}
+  if(ev.target.closest('#back')){if(S.i>0){S.i--;render()}return}
+  if(ev.target.closest('#again')){S={i:0,a:Array(N).fill(null)};render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(ev.target.closest('#nolink')){ev.preventDefault();return}
+  if(ev.target.closest('#dl')&&D.standalone){if(!cardBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(cardBlob);a.download=D.cardFile;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return}
+  if(ev.target.closest('#dl')){const d=window.__dl,m=$('dlmsg');if(!d||!cardBlob)return;
+    d.save({filename:D.cardFile,data:cardBlob}).then(()=>{m.textContent='تم الحفظ.'},x=>{m.textContent=x&&x.code==='declined'?'':'تعذّر التنزيل هنا، احفظ الصورة بالضغط المطوّل عليها.'});return}
+  if(ev.target.closest('#copy')){const {e,r}=score(),z=zoneOf(e,r);
+    const txt=`${D.shareT} «${D.z[z].n}» (${D.axisE}: ${e}/18، ${D.axisR}: ${r}/18).`;
+    const m=$('cmsg');navigator.clipboard?.writeText(txt).then(()=>{m.textContent='تم النسخ.'},()=>{m.textContent=txt}) ?? (m.textContent=txt);}
+});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+function boot(d){if(d&&Array.isArray(d.a)&&d.a.length===N)S={i:Math.min(d.i|0,N),a:d.a};render()}
+h?.ready?h.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
