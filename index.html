@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-version" content="2026-12-24-source-tracking-v2">
 <title>هل يهدد الذكاء الاصطناعي مسارك المهني؟</title>
 <meta name="description" content="اختبار ذاتي من 12 سؤالًا للموظفين والمهنيين يحدد موقعهم من تأثير الذكاء الاصطناعي على عملهم بمعايير صارمة. يجيب الشخص سؤالًا تلو الآخر ثم يرى موقعه على مصفوفة من أربع مناطق، ويحفظ صورة ملخص لنتيجته. يشبه اختبارات التقييم الذاتي المهني.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,7 +304,15 @@ function showRes(){
   makeCard(e,r,z);
 }
 
-function waUrl(e,r,z){return `https://wa.me/${D.wa}?text=${encodeURIComponent(`${D.waMsg} «${D.z[z].n}» (${D.axisE}: ${e}/18، ${D.axisR}: ${r}/18). ${D.waAsk}`)}`}
+// The UTM source identifies the published link the visitor used, not their actual app.
+// Capture it once at page load so it remains unchanged throughout the assessment.
+const SOURCE_LABELS={facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn'};
+const sourceKey=(new URLSearchParams(window.location.search).get('utm_source')||'').trim().toLowerCase();
+const visitSource=()=>SOURCE_LABELS[sourceKey]||'رابط مباشر / غير محدد';
+function waUrl(e,r,z){
+  const message=`${D.waMsg} «${D.z[z].n}» (${D.axisE}: ${e}/18، ${D.axisR}: ${r}/18). ${D.waAsk}\nمصدر الزيارة: ${visitSource()}`;
+  return `https://wa.me/${D.wa}?text=${encodeURIComponent(message)}`;
+}
 const ZC={danger:['#c63b3b','#fde3e1'],transform:['#b86e0c','#fdebd3'],comfort:['#8a7400','#fff4c2'],lead:['#257a4b','#dcf1e4']};
 const FF='"IBM Plex Sans Arabic",Tahoma,sans-serif';
 let cardBlob=null;
