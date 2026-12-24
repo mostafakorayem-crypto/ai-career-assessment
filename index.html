@@ -81,6 +81,7 @@ header p.lead{margin:10px 0 0;color:var(--sl);max-width:62ch}
 .ghost:disabled{opacity:.35;cursor:default}
 .privacy{font-size:14px;color:var(--sl);margin:0}
 </style>
+<div id="source-status" role="status" aria-live="polite" style="padding:10px 16px;margin:-15px 0 22px;border-radius:12px;border:1px solid #d8e7e4;background:#edfbf6;color:#244b45;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span aria-hidden="true">↗</span> مصدر رابط الزيارة: <strong id="source-on-entry">جارٍ التحديد…</strong></div>
 <div class="section-intro"><div><span class="eyebrow">THE ASSESSMENT</span><h2>ابدأ بتقييم موقعك</h2></div><span class="section-hint">اختر الإجابة الأقرب لواقعك الحالي</span></div>
 <section id="quiz" aria-live="polite"></section>
 
@@ -133,7 +134,8 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--ln);font-size
 footer strong{color:var(--ink)}
 </style>
 <footer>
-<strong>مصطفى كُريّم</strong> · مستشار في الاستراتيجية والتطوير التنظيمي وإدارة التغيير، وكوتش مهني
+<strong>مصطفى كُريّم</strong> · مستشار في الاستراتيجية والتطوير التنظيمي وإدارة التغيير، وكوتش مهني <span style="font-size:12px;opacity:.8"> · إصدار 3.0 — تتبّع الروابط</span>
+<div style="font-size:12px;margin-top:10px;opacity:.7" id="tracking-version">إصدار 2.1 · تتبع مصدر الزيارة</div>
 </footer>
 <style id="premium-design">
 /* Visual redesign only: question content and assessment logic are retained unchanged. */
@@ -282,7 +284,7 @@ function showRes(){
   const px=cl(sc(r,D.tR)),py=cl(100-sc(e,D.tE));
   const lvlE=v=>v>=12?'مرتفع جدًا':v>=D.tE?'مرتفع':v>=4?'متوسط':'منخفض';
   const lvlR=v=>v>=D.tR?'عالية':v>=9?'متوسطة':v>=5?'دون المتوسط':'منخفضة';
-  const link=`<a class="btn" href="${waUrl(e,r,z)}" target="_blank" rel="noopener">${D.ctaBtn}</a>`;
+  const link=`<a id="whatsapp-result-link" class="btn" href="${waUrl(e,r,z)}" target="_blank" rel="noopener">${D.ctaBtn}</a>`;
   res.innerHTML=`<div class="zone" style="border-inline-start:10px solid ${Z[z].c}"><small>نتيجتك</small><h2>${R.n}</h2><p>${R.d}</p></div>
   <div class="grid2">
     <div><div class="mx" role="img" aria-label="موقعك على المصفوفة: ${R.n}">${cells.map(([k,n])=>`<div class="${k===z?'me':''}">${n}</div>`).join('')}<span class="dot" style="left:${px}%;top:${py}%"></span></div>
@@ -297,20 +299,44 @@ function showRes(){
     <img id="cardimg" alt="صورة ملخص نتيجتك: ${R.n}"><div class="row"><button type="button" class="btn" id="dl" hidden>نزّل الصورة</button></div><p class="note" id="dlmsg" role="status" style="text-align:center"></p></div>
   <div class="steps"><h3>ثلاث خطوات تبدأ بها هذا الشهر</h3><ol>${R.s.map((s,k)=>`<li><b>${k+1}</b><span>${s}</span></li>`).join('')}</ol></div>
   <div class="cta"><h3>${D.ctaH}</h3><p>${D.ctaP}</p><div class="row">${link}<button type="button" class="btn alt" id="copy">انسخ نتيجتي</button><button type="button" class="ghost" id="again">أعد الاختبار</button></div>
-  <p class="note">واتساب: <span dir="ltr">${D.waShow}</span></p><p class="note" id="cmsg" role="status"></p></div>
+  <p class="note" id="visit-source-indicator">مصدر الزيارة: <strong>${visitSource()}</strong></p><p class="note">واتساب: <span dir="ltr">${D.waShow}</span></p><p class="note" id="cmsg" role="status"></p></div>
   ${D.method?`<details class="meth"><summary>منهجية الاختبار</summary><p>${D.method}</p></details>`:''}<p class="disc">${D.disc}</p>`;
   res.classList.add('on'); document.body.classList.add('showing-results');
   res.scrollIntoView({behavior:'smooth',block:'start'});
   makeCard(e,r,z);
 }
 
-// The UTM source identifies the published link the visitor used, not their actual app.
-// Capture it once at page load so it remains unchanged throughout the assessment.
-const SOURCE_LABELS={facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn'};
-const sourceKey=(new URLSearchParams(window.location.search).get('utm_source')||'').trim().toLowerCase();
-const visitSource=()=>SOURCE_LABELS[sourceKey]||'رابط مباشر / غير محدد';
-function waUrl(e,r,z){
-  const message=`${D.waMsg} «${D.z[z].n}» (${D.axisE}: ${e}/18، ${D.axisR}: ${r}/18). ${D.waAsk}\nمصدر الزيارة: ${visitSource()}`;
+// Source attribution follows the unique link used, not a verified social app referrer.
+// A short `src` tag is deliberately prioritized in case messengers append their own UTM tags.
+const SOURCE_LABELS = Object.freeze({
+  facebook:'Facebook', fb:'Facebook',
+  instagram:'Instagram', ig:'Instagram',
+  linkedin:'LinkedIn', li:'LinkedIn'
+});
+function detectVisitSource() {
+  const query = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/,''));
+  const candidates = [
+    ...query.getAll('src'), ...query.getAll('utm_source'),
+    ...query.getAll('source'), ...hash.getAll('src'), ...hash.getAll('utm_source')
+  ];
+  for (const raw of candidates) {
+    const source=SOURCE_LABELS[String(raw).trim().toLowerCase()];
+    if (source) return source;
+  }
+  // Only as a fallback for untagged links (referrer may not be sent by social apps).
+  const referrer=(document.referrer||'').toLowerCase();
+  if (/facebook\.com|fb\.com/.test(referrer)) return 'Facebook';
+  if (/instagram\.com/.test(referrer)) return 'Instagram';
+  if (/linkedin\.com|lnkd\.in/.test(referrer)) return 'LinkedIn';
+  return 'رابط مباشر / غير محدد';
+}
+const trackedVisitSource=detectVisitSource();
+const visitSource=()=>trackedVisitSource;
+const sourceOnEntry=document.getElementById('source-on-entry');
+if(sourceOnEntry) sourceOnEntry.textContent=trackedVisitSource;
+function waUrl(e,r,z) {
+  const message = `${D.waMsg} «${D.z[z].n}» (${D.axisE}: ${e}/18، ${D.axisR}: ${r}/18). ${D.waAsk}\n\nمصدر الزيارة: ${visitSource()}`;
   return `https://wa.me/${D.wa}?text=${encodeURIComponent(message)}`;
 }
 const ZC={danger:['#c63b3b','#fde3e1'],transform:['#b86e0c','#fdebd3'],comfort:['#8a7400','#fff4c2'],lead:['#257a4b','#dcf1e4']};
@@ -364,6 +390,9 @@ async function makeCard(e,r,z){
 }
 
 document.addEventListener('click',ev=>{
+  // Rebuild the WhatsApp URL on click, using the saved scores and source.
+  const waButton=ev.target.closest('#whatsapp-result-link');
+  if(waButton){const {e,r}=score();waButton.href=waUrl(e,r,zoneOf(e,r));return}
   const o=ev.target.closest('.opt');
   if(o){const k=+o.dataset.k;S.a[S.i]=k;quiz.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
     setTimeout(()=>{S.i++;render();if(S.i<N)quiz.querySelector('.opt')?.focus({preventScroll:true})},220);return}
